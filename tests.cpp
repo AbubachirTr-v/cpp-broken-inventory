@@ -97,6 +97,53 @@ int main() {
     check(sword.use() == "Attack: Sword", "item use does not change quantity");
     check(sword.quantity() == 1, "weapon quantity unchanged");
 
+    Item plainItem("Plain", 1);
+    Item* itemBase = &plainItem;
+    check(itemBase->use() == "Item: Plain", "Item::use via Item*");
+
+    Item* armorBase = &shield;
+    check(armorBase->use() == "Equip: Shield", "Armor::use via Item*");
+
+    Item* weaponBase = &sword;
+    check(weaponBase->use() == "Attack: Sword", "Weapon::use via Item*");
+
+    Item emptyNameItem("", 1);
+    check(emptyNameItem.name() == "", "empty name saved");
+    check(emptyNameItem.use() == "Item: ", "empty name use");
+
+    Item zeroQuantityItem("ZeroQ", 0);
+    check(zeroQuantityItem.use() == "Item: ZeroQ", "Item zero quantity use");
+    check(zeroQuantityItem.quantity() == 0, "Item zero quantity unchanged");
+
+    Weapon zeroWeapon("ZeroW", 0, 5);
+    check(zeroWeapon.use() == "Attack: ZeroW", "Weapon zero quantity use");
+    check(zeroWeapon.quantity() == 0, "Weapon zero quantity unchanged");
+
+    Armor zeroArmor("ZeroA", 0, 5);
+    check(zeroArmor.use() == "Equip: ZeroA", "Armor zero quantity use");
+    check(zeroArmor.quantity() == 0, "Armor zero quantity unchanged");
+
+    Inventory useAllInv;
+    Weapon uaWeapon("UAWeapon", 1, 10);
+    Armor uaArmor("UAArmor", 1, 5);
+    Potion uaPotion("UAPotion", 1, 20);
+    useAllInv.add(&uaWeapon);
+    useAllInv.add(&uaArmor);
+    useAllInv.add(&uaPotion);
+
+    std::vector<std::string> useAllMessages = useAllInv.useAll();
+    check(useAllMessages.size() == 3, "useAll size");
+    check(useAllMessages[0] == "Attack: UAWeapon", "useAll weapon first");
+    check(useAllMessages[1] == "Equip: UAArmor", "useAll armor second");
+    check(useAllMessages[2] == "Drink: UAPotion", "useAll potion third");
+    check(uaPotion.quantity() == 0, "useAll potion quantity decremented");
+
+    Potion twicePotion("Twice", 2, 10);
+    Inventory twiceInv;
+    twiceInv.add(&twicePotion);
+    twiceInv.useAll();
+    check(twicePotion.quantity() == 1, "useAll calls each exactly once");
+
     std::cout << "Failures: " << failures << '\n';
     return failures == 0 ? 0 : 1;
 }
