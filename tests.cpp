@@ -133,9 +133,11 @@ int main() {
 
     std::vector<std::string> useAllMessages = useAllInv.useAll();
     check(useAllMessages.size() == 3, "useAll size");
-    check(useAllMessages[0] == "Attack: UAWeapon", "useAll weapon first");
-    check(useAllMessages[1] == "Equip: UAArmor", "useAll armor second");
-    check(useAllMessages[2] == "Drink: UAPotion", "useAll potion third");
+    if (useAllMessages.size() == 3) {
+        check(useAllMessages[0] == "Attack: UAWeapon", "useAll weapon first");
+        check(useAllMessages[1] == "Equip: UAArmor", "useAll armor second");
+        check(useAllMessages[2] == "Drink: UAPotion", "useAll potion third");
+    }
     check(uaPotion.quantity() == 0, "useAll potion quantity decremented");
 
     Potion twicePotion("Twice", 2, 10);
